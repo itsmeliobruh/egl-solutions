@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { isFormPage } from '@/lib/siteConfig'
 
 // The GHL chat bubble stays off every form/calendar page (FORM_PAGE_ROUTES, Melio
-// 2026-11-20): those pages have one job. It stays on the link-in-bio and card pages.
+// 2026-11-20; /text added 2026-11-30): those pages have one job. It stays on the link-in-bio and card pages.
 // On these routes the widget script isn't loaded at all; the CSS rule also hides a bubble
 // that was already loaded on an earlier page before the visitor navigated here.
 export default function ChatWidget() {

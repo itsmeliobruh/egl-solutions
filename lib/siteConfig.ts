@@ -6,7 +6,8 @@ export const LEAD_FORM_ENABLED = true
 
 // Pages whose one job is a GHL form or calendar (Melio, 2026-11-20): no chat bubble and
 // no "Get my free audit" button in the navbar there, so nothing pulls people off the form.
-export const FORM_PAGE_ROUTES = ['/book', '/schedule', '/thank-you']
+// /text (client save-contact page) added by Melio 2026-11-30: its only job is save + text us.
+export const FORM_PAGE_ROUTES = ['/book', '/schedule', '/thank-you', '/text']
 
 export const isFormPage = (pathname: string | null | undefined) =>
   FORM_PAGE_ROUTES.some((route) => pathname === route || pathname?.startsWith(route + '/'))
