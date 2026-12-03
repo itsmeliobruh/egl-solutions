@@ -34,8 +34,8 @@ function page(title: string, sub: string, ok: boolean, form?: { e: string; a: st
     ? `<form method="post" action="/t" style="margin-top:26px;text-align:left">
 <input type="hidden" name="e" value="${esc(form.e)}"><input type="hidden" name="a" value="${esc(form.a)}">
 <input type="hidden" name="s" value="${esc(form.s)}">
-<label for="note" style="font-size:14px;color:#8a8580">Add a note (optional), it goes into ClickUp</label>
-<textarea id="note" name="note" rows="4" maxlength="1500" placeholder="What happened, what's left, anything to remember"
+<label for="note" style="font-size:14px;color:#8a8580">${form.a === "jarvis" ? "Tell Jarvis what to do (optional), he reads it as your instructions" : "Add a note (optional), it goes into ClickUp"}</label>
+<textarea id="note" name="note" rows="4" maxlength="1500" placeholder="${form.a === "jarvis" ? "What you want done, links, anything he should know" : "What happened, what's left, anything to remember"}"
 style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:12px;border:1px solid #333;
 background:#141414;color:#F0EDE8;font-size:16px;font-family:inherit"></textarea>
 <button type="submit" style="margin-top:12px;width:100%;padding:14px;border:0;border-radius:12px;background:#FF5500;
@@ -72,7 +72,7 @@ export async function GET(req: Request) {
   try {
     const j = await bridge({ e, a, s });
     if (!j.ok) return page("Couldn't do that", j.msg || "Something went wrong.", false);
-    return page(j.label || "Done", j.title || "", true, { e, a, s }, j);
+    return page(a === "jarvis" ? "🤖 Handed to Jarvis" : j.label || "Done", j.title || "", true, { e, a, s }, j);
   } catch {
     return page("Couldn't reach the calendar", "Try the link again in a minute.", false);
   }
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
   try {
     const j = await bridge({ e, a, s, note, noteonly: "1" });
     if (!j.ok) return page("Couldn't save the note", j.msg || "Something went wrong.", false);
-    return page("Note saved", j.title || "", true, undefined, j);
+    return page(a === "jarvis" ? "Sent to Jarvis" : "Note saved", j.title || "", true, undefined, j);
   } catch {
     return page("Couldn't reach the calendar", "Try again in a minute.", false);
   }
