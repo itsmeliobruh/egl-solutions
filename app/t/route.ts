@@ -10,13 +10,26 @@ export const dynamic = "force-dynamic";
 const BRIDGE =
   "https://script.google.com/macros/s/AKfycbwJ3UAuPq6ligr945JrtXrEJ-UfLIp3eqyMLNX4L7zBQ2WVq-TJFOjf01-etGH9PCHL/exec";
 
-type Result = { ok: boolean; label?: string; title?: string; msg?: string };
+type Result = { ok: boolean; label?: string; title?: string; msg?: string; when?: string; details?: string };
 
 function esc(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 }
 
-function page(title: string, sub: string, ok: boolean, form?: { e: string; a: string; s: string }) {
+// Event time + description card (2026-12-03). Links arrive from the script as "label (url)"; the label becomes tappable.
+function detailsCard(j?: Result) {
+  if (!j || (!j.when && !j.details)) return "";
+  const body = esc(j.details || "")
+    .replace(/([^\n:(]+) \((https?:\/\/[^\s)]+)\)/g, (_m, label: string, url: string) =>
+      `${label.match(/^\s*/)![0]}<a href="${url}" style="color:#FF5500" target="_blank" rel="noopener">${label.trim()}</a>`)
+    .replace(/\n/g, "<br>");
+  return `<div style="margin-top:22px;padding:16px;border-radius:12px;border:1px solid #333;background:#141414;text-align:left">
+${j.when ? `<div style="font-size:14px;color:#8a8580;letter-spacing:.02em">${esc(j.when)}</div>` : ""}
+${body ? `<div style="font-size:15px;line-height:1.5;margin-top:${j.when ? 10 : 0}px;word-wrap:break-word">${body}</div>` : ""}
+</div>`;
+}
+
+function page(title: string, sub: string, ok: boolean, form?: { e: string; a: string; s: string }, info?: Result) {
   const noteForm = form
     ? `<form method="post" action="/t" style="margin-top:26px;text-align:left">
 <input type="hidden" name="e" value="${esc(form.e)}"><input type="hidden" name="a" value="${esc(form.a)}">
@@ -36,6 +49,7 @@ display:flex;min-height:100vh;align-items:center;justify-content:center;text-ali
 <div style="padding:32px 24px;width:100%;max-width:420px">
 <div style="font-size:30px;font-weight:700;color:${ok ? "#FF5500" : "#F0EDE8"}">${esc(title)}</div>
 <div style="font-size:18px;margin-top:14px;line-height:1.4">${esc(sub)}</div>
+${detailsCard(info)}
 ${noteForm}
 <div style="font-size:14px;color:#8a8580;margin-top:22px">${form ? "Or just close this tab." : "You can close this tab."}</div>
 </div></body></html>`;
@@ -58,7 +72,7 @@ export async function GET(req: Request) {
   try {
     const j = await bridge({ e, a, s });
     if (!j.ok) return page("Couldn't do that", j.msg || "Something went wrong.", false);
-    return page(j.label || "Done", j.title || "", true, { e, a, s });
+    return page(j.label || "Done", j.title || "", true, { e, a, s }, j);
   } catch {
     return page("Couldn't reach the calendar", "Try the link again in a minute.", false);
   }
@@ -73,7 +87,7 @@ export async function POST(req: Request) {
   try {
     const j = await bridge({ e, a, s, note, noteonly: "1" });
     if (!j.ok) return page("Couldn't save the note", j.msg || "Something went wrong.", false);
-    return page("Note saved", j.title || "", true);
+    return page("Note saved", j.title || "", true, undefined, j);
   } catch {
     return page("Couldn't reach the calendar", "Try again in a minute.", false);
   }
