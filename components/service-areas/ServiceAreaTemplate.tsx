@@ -8,8 +8,9 @@ import { Card } from '@/components/shared/Card'
 const BOOKING_URL = '/book?services_interested=✅+FREE+Consultation+-+Need+Help+Deciding'
 
 const services = [
-  { href: '/book', name: 'Local Presence Builder', badge: 'Foundation First', description: 'Website, GBP, CRM, lead capture, review automation, local SEO: everything you need to be found and look legit before you spend on ads.' },
-  { href: '/book', name: 'Remodeler Growth Engine', badge: 'Main Offer', description: 'Full-service: custom website, Meta ads, AI follow-up, monthly content shoot, ongoing GBP optimization, reporting, and a monthly strategy call.' },
+  { href: '/#get-noticed', name: 'Get Noticed', badge: 'Get your phone ringing', description: 'A monthly shoot at your business, 3 new Facebook and Instagram ads a month, a landing page and a simple CRM that catches every lead.' },
+  { href: '/#stand-out', name: 'Stand Out', badge: 'Be the one they pick', description: 'Everything in Get Noticed, plus 4 videos a month for your page, a website, your Google profile and a CRM that follows up on every lead and quote.' },
+  { href: '/#take-over', name: 'Take Over', badge: 'Own your town', description: 'Everything in Stand Out, plus an AI receptionist, Google LSA, 8 videos a month posted for you, and we won\'t work with your competitor.' },
 ]
 
 const trades = [
@@ -23,7 +24,7 @@ const reasons = [
   'No long-term contracts',
   'Full-service marketing: website, ads, content, and automation',
   'AI-powered systems that work 24/7 on your behalf',
-  'Plans start at $499/month, with a report every month',
+  'Plans start at $1,500/month, with a report every month',
   'Built for trades and home service businesses, based in Wethersfield, CT',
 ]
 
@@ -102,7 +103,7 @@ export default function ServiceAreaTemplate({ area }: { area: ServiceArea }) {
           <h2 className="font-display text-4xl md:text-5xl text-bone tracking-wider mb-10">
             WHAT WE OFFER IN {area.name.toUpperCase()}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {services.map((s) => (
               <Link key={s.name} href={s.href} className="group block">
                 <Card className="p-5 h-full">
@@ -113,7 +114,7 @@ export default function ServiceAreaTemplate({ area }: { area: ServiceArea }) {
                     {s.name}
                   </h3>
                   <p className="font-body text-xs text-[#666666] leading-relaxed mb-3">{s.description}</p>
-                  <span className="font-display text-sm text-[#FF5500]">Get My Free Local Visibility Audit →</span>
+                  <span className="font-display text-sm text-[#FF5500]">See the plan →</span>
                 </Card>
               </Link>
             ))}

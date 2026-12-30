@@ -11,8 +11,9 @@ import { isFormPage } from '@/lib/siteConfig'
 const BOOKING_URL = '/book'
 
 const serviceLinks = [
-  { href: '/services/local-presence-builder', label: 'Local Presence Builder', emoji: '📍' },
-  { href: '/services/market-dominator', label: 'Market Dominator', emoji: '🔥' },
+  { href: '/#get-noticed', label: 'Get Noticed', emoji: '📣' },
+  { href: '/#stand-out', label: 'Stand Out', emoji: '⭐' },
+  { href: '/#take-over', label: 'Take Over', emoji: '👑' },
 ]
 
 const areaLinks = [

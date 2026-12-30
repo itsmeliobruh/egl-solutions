@@ -153,7 +153,7 @@ export default function Hero(_props: { data?: HeroData | null }) {
               { value: '7–10', label: 'Days to launch' },
               { value: 'FREE', label: 'Local visibility audit' },
               { value: 'NEVER', label: 'Long-term contracts' },
-              { value: '$499/mo', label: 'Plans starting at' },
+              { value: '$1,500/mo', label: 'Plans starting at' },
             ].map((stat) => (
               <div key={stat.label} className="bg-[#0E0B09] lg:bg-transparent px-5 py-4 lg:p-0 flex flex-col justify-between">
                 <div className="font-mono text-[10px] text-muted uppercase tracking-[0.12em] leading-tight mb-1.5">

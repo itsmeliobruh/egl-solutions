@@ -15,12 +15,12 @@ const steps = [
   {
     number: '02',
     title: 'WE BUILD YOUR FOUNDATION',
-    body: 'A fast website, a Google profile built to rank in your town, a CRM that catches every lead and a review system that runs while you work. Every plan starts here. Live in 7 to 10 days.',
+    body: 'A page for your ads, a business phone number and a CRM that catches every lead, so nobody slips away. Every plan starts here. Live in 7 to 10 days.',
   },
   {
     number: '03',
     title: 'WE FILM, WE RUN THE ADS, YOU GET BOOKED',
-    body: "Once a month we film at your business and turn it into videos and ads for Facebook and Instagram. We test new ads every month, cut the losers and keep your Google and website fresh. You get a monthly scoreboard: what you spent and what got booked.",
+    body: "Once a month we film at your business and turn it into videos and ads for Facebook and Instagram. We test new ads every month, cut the losers and show you every month what you spent and what got booked.",
   },
 ]
 

@@ -3,8 +3,9 @@ import Image from 'next/image'
 import { Mail, MapPin, Phone, Clock, Instagram } from 'lucide-react'
 
 const serviceLinks = [
-  { href: '/services/local-presence-builder', label: 'Local Presence Builder' },
-  { href: '/services/market-dominator', label: 'Market Dominator' },
+  { href: '/#get-noticed', label: 'Get Noticed' },
+  { href: '/#stand-out', label: 'Stand Out' },
+  { href: '/#take-over', label: 'Take Over' },
 ]
 
 const areaLinks = [

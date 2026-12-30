@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
 import { getAllServiceAreas } from '@/lib/serviceAreas'
-import { services } from '@/lib/services'
 
 const BASE_URL = 'https://eglmarketing.co'
 
@@ -14,13 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/service-areas`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
   ]
 
-  const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
-    url: `${BASE_URL}/services/${s.slug}`,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 0.9,
-  }))
-
   const areaPages: MetadataRoute.Sitemap = getAllServiceAreas().map((area) => ({
     url: `${BASE_URL}/service-areas/${area.slug}`,
     lastModified: now,
@@ -28,5 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticPages, ...servicePages, ...areaPages]
+  return [...staticPages, ...areaPages]
 }

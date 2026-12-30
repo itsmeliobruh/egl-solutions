@@ -68,14 +68,14 @@ const AUDIT_STEPS = [
 ]
 const AUDIT_TRUST = [
   { h: 'No contract', p: "Month to month, 30 days' notice. If we're not earning it, fire us." },
-  { h: 'One per trade, per town', p: 'We film every client ourselves, so we take one business per trade in each town.' },
+  { h: 'Ad spend stays yours', p: 'Your ad budget goes straight to Facebook, Instagram and Google. It never runs through us.' },
   { h: 'You own everything', p: 'Your domain, footage, ad account, Google profile and number. Leave and it all goes with you.' },
 ]
 const AUDIT_FAQ = [
   { q: 'Is it really free?', a: 'Yes. No card, no catch. You keep everything we find.' },
   { q: 'Is this a sales call?', a: "Honestly? Partly. You get the full audit no matter what. If it looks like a fit, we'll show you the plan and price. If not, we'll tell you straight up." },
   { q: 'Do I need to prepare anything?', a: 'No. We do the research before the call. Just show up.' },
-  { q: 'What do you actually do?', a: 'We film your business, run your Facebook and Instagram ads and keep your Google and website sharp, so more people book with you. Plans start at $499/month.' },
+  { q: 'What do you actually do?', a: 'We film your business, run your Facebook and Instagram ads and keep your Google and website sharp, so more people book with you. Plans start at $1,500/month.' },
 ]
 
 function AuditFunnel() {

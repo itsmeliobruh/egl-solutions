@@ -6,7 +6,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/pricing', destination: '/', permanent: false },
+      { source: '/pricing', destination: '/#services', permanent: false },
+      // The old package pages now live in the 3 tiers on the homepage (Melio, 2026-12-30).
+      { source: '/services/:slug*', destination: '/#services', permanent: false },
       // Link-in-bio short links (Melio, 2026-11-18): each platform tags its own traffic so
       // GHL's built-in first/latest attribution shows where a booking came from.
       { source: '/ig', destination: '/links?utm_source=instagram&utm_medium=social&utm_campaign=link_in_bio', permanent: false },
