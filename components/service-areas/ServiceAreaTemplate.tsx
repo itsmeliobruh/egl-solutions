@@ -25,7 +25,7 @@ const reasons = [
   'Full-service marketing: website, ads, content, and automation',
   'AI-powered systems that work 24/7 on your behalf',
   'Plans start at $1,500/month, with a report every month',
-  'Built for trades and home service businesses, based in Wethersfield, CT',
+  'Built for local businesses, based in Wethersfield, CT',
 ]
 
 export default function ServiceAreaTemplate({ area }: { area: ServiceArea }) {
@@ -167,7 +167,7 @@ export default function ServiceAreaTemplate({ area }: { area: ServiceArea }) {
             ))}
           </div>
           <p className="font-body text-sm text-[#CCCCCC] mb-6">
-            Don&apos;t see your trade? We work with all local service businesses in {location}.
+            Don&apos;t see your business? We work with all local service businesses in {location}.
           </p>
           <Link href="/book?services_interested=✅+FREE+Consultation+-+Need+Help+Deciding" className="inline-block bg-[#FF5500] text-white font-display text-sm px-6 py-3 rounded tracking-widest hover:bg-[#CC3300] transition-colors shadow-[0_4px_24px_rgba(255,85,0,0.35)]">
             CONTACT US
