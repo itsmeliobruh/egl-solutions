@@ -171,7 +171,7 @@ export default function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="mt-9 grid grid-cols-1 lg:grid-cols-3 gap-5 items-start"
+          className="mt-9 grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch"
         >
           {TIERS.map((t) => (
             <TierCard key={t.name} t={t} />
