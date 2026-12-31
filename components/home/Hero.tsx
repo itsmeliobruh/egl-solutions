@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
-import AuditForm from '@/components/home/AuditForm'
+import GHLForm from '@/components/shared/GHLForm'
 import ChatCTACard from '@/components/shared/ChatCTACard'
 import { LEAD_FORM_ENABLED, openChatWidget } from '@/lib/siteConfig'
 import ScrollArrows from '@/components/shared/ScrollArrows'
@@ -125,7 +125,7 @@ export default function Hero(_props: { data?: HeroData | null }) {
               transition={{ duration: 0.5, delay: 0.5 }}
               className="lg:hidden"
             >
-              {LEAD_FORM_ENABLED ? <AuditForm id="contact-form" /> : <ChatCTACard />}
+              {LEAD_FORM_ENABLED ? <GHLForm /> : <ChatCTACard />}
             </motion.div>
           </div>
 
@@ -136,7 +136,7 @@ export default function Hero(_props: { data?: HeroData | null }) {
             className="hidden lg:block"
           >
             {LEAD_FORM_ENABLED
-              ? <AuditForm />
+              ? <GHLForm fitToViewport={true} matchHeightRef={textBlockRef} />
               : <ChatCTACard />}
           </motion.div>
         </div>

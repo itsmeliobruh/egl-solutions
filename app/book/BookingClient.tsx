@@ -5,8 +5,8 @@ import { useSearchParams } from 'next/navigation'
 import Script from 'next/script'
 import { CheckCircle, ChevronRight, ArrowUp } from 'lucide-react'
 import ScaledGHLEmbed from '@/components/shared/ScaledGHLEmbed'
-import AuditForm from '@/components/home/AuditForm'
 
+const GHL_FORM_BASE     = 'https://api.leadconnectorhq.com/widget/form/wBCLWyveluv1QqGnAKzL'
 const GHL_CALENDAR_URL  = 'https://api.leadconnectorhq.com/widget/booking/wFGbFB8J86G1btPMNuPz'
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 
@@ -14,6 +14,7 @@ const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ut
 // itself — navbar + section padding + heading block + step indicator
 // (+ back-link on step 2) — so the embed scales to fill exactly what's
 // left and the whole page fits without scrolling.
+const STEP1_RESERVED = 420
 const STEP2_RESERVED = 480
 
 function StepIndicator({ step }: { step: 1 | 2 }) {
@@ -159,6 +160,20 @@ export default function BookingClient() {
   const [step, setStep] = useState<1 | 2>(1)
   const params = useSearchParams()
 
+  // Build GHL form URL: services_interested pre-populated, plus any UTM tags
+  // (e.g. from the business card QR) forwarded so GHL saves the lead source.
+  const ghlFormUrl = (() => {
+    const p = new URLSearchParams()
+    const service = params.get('services_interested')
+    if (service) p.set('services_interested', service)
+    for (const key of UTM_KEYS) {
+      const v = params.get(key)
+      if (v) p.set(key, v)
+    }
+    const qs = p.toString()
+    return qs ? `${GHL_FORM_BASE}?${qs}` : GHL_FORM_BASE
+  })()
+
   // Same UTM tags on the calendar step, so the booking carries the source too.
   const ghlCalendarUrl = (() => {
     const p = new URLSearchParams()
@@ -208,7 +223,23 @@ export default function BookingClient() {
               </p>
             </div>
 
-            <AuditForm />
+            <StepIndicator step={step} />
+
+            <ScaledGHLEmbed
+              src={ghlFormUrl}
+              iframeId="inline-wBCLWyveluv1QqGnAKzL"
+              title="EGL Marketing | Step 1: Your Info"
+              // GHL's form no longer reports its height (2026-11-18), so this is
+              // the real height, not a guess: ~940px on a phone, same 1015 the
+              // homepage form uses. 680 cut off email, terms and the submit button.
+              fallbackHeight={1015}
+              // Phone: the questions wrap to two lines, so 1015 cut the submit button in half
+              // (seen live 2026-11-20). 1120 shows the whole button with room to spare.
+              mobileFallbackHeight={1120}
+              reservedSpace={STEP1_RESERVED}
+              // Same cream, rounded, glowing card as the homepage hero form.
+              heroCardMaxWidth={900}
+            />
 
             <AuditFunnel />
           </div>
