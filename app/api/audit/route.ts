@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   const goal = words(b.goal, 60), ads = words(b.ads, 60)
   const lead = {
     full_name: name, first_name: first, last_name: rest.join(' '), email, phone: `+1${digits}`, business_name: business, business_type: kind,
-    bottleneck: words(b.stuck, 80), goal: [goal && `Wants more: ${goal}`, ads && `Running ads: ${ads}`].filter(Boolean).join('. '),
+    bottleneck: words(b.stuck, 200), goal: [goal && `Wants more: ${goal}`, ads && `Running ads: ${ads}`].filter(Boolean).join('. '),
     sms_consent: 'Yes', consent_date: new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), source: 'Website audit form', page: words(b.page, 80),
     ...Object.fromEntries(KEEP.map((k) => [k, words(from[k], 160)])),
   }
