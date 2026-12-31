@@ -26,6 +26,8 @@ export async function POST(req: Request) {
     sms_consent: 'Yes', consent_date: new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), source: 'Website audit form', page: words(b.page, 80),
     ...Object.fromEntries(KEEP.map((k) => [k, words(from[k], 160)])),
   }
+  // Until the address is set on Vercel the visitor still goes on to the calendar, and booking there puts them in GoHighLevel.
+  if (!HOOK) { console.error('audit lead not handed over: GHL_AUDIT_HOOK is not set'); return NextResponse.json({ ok: true }) }
   try {
     const r = await fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), signal: AbortSignal.timeout(8000) })
     if (!r.ok) throw new Error(String(r.status))
