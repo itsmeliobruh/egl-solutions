@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   if (name.length < 2 || !business || !kind || digits.length !== 10 || !/^\S+@\S+\.\S{2,}$/.test(email) || b.agree !== true) return NextResponse.json({ ok: false }, { status: 400 })
 
   const [first, ...rest] = name.split(' '), from = (b.from && typeof b.from === 'object' ? b.from : {}) as Record<string, unknown>
-  const goal = words(b.goal, 60), now = words(b.now, 200)
+  const goal = words(b.goal, 200), now = words(b.now, 200)
   const lead = {
     full_name: name, first_name: first, last_name: rest.join(' '), email, phone: `+1${digits}`, business_name: business, business_type: kind,
     bottleneck: words(b.stuck, 200), goal: [goal && `Wants more: ${goal}`, now && `Marketing now: ${now}`].filter(Boolean).join('. '),

@@ -9,7 +9,7 @@ const CARRY = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_t
 
 const OTHER = 'Something else'
 type Pick = { name: string; Icon: LucideIcon }
-// many: tap as many as fit, then Next. alone: the one answer that clears the rest and moves on.
+// many: tap as many as fit, then Next. alone: the one answer that clears the rest.
 type Tap = { key: 'kind' | 'stuck' | 'goal' | 'now'; ask: string; about: string; picks: Pick[]; many?: boolean; alone?: string }
 
 const KINDS: Pick[] = [
@@ -57,7 +57,7 @@ const stepsFor = (kind: string): Tap[] => {
   return [
     { key: 'kind', ask: 'What kind of business do you run?', about: 'Tap one. It takes under a minute.', picks: KINDS },
     { key: 'stuck', ask: w.ask, about: 'Pick all that fit.', picks: [...w.stuck, UNSURE], many: true, alone: UNSURE.name },
-    { key: 'goal', ask: 'What do you want more of?', about: 'Pick the one that matters most right now.', picks: w.goal },
+    { key: 'goal', ask: 'What do you want more of?', about: 'Pick all that fit.', picks: w.goal, many: true },
     { key: 'now', ask: 'What are you doing for marketing right now?', about: 'Pick all that fit.', many: true, alone: NOTHING.name, picks: [
       { name: 'Facebook or Instagram ads', Icon: Megaphone }, { name: 'Google ads', Icon: Search }, { name: 'Posting on social media', Icon: Camera },
       { name: 'Word of mouth', Icon: MessageCircle }, { name: 'Working with an agency', Icon: Handshake }, NOTHING ] },
@@ -65,7 +65,7 @@ const stepsFor = (kind: string): Tap[] => {
 }
 const LAST = 4, STEPS = LAST + 1
 
-type Values = { kind: string; stuck: string[]; goal: string; now: string[]; name: string; business: string; phone: string; email: string; agree: boolean; website: string }
+type Values = { kind: string; stuck: string[]; goal: string[]; now: string[]; name: string; business: string; phone: string; email: string; agree: boolean; website: string }
 type Wrong = Partial<Record<keyof Values, string>>
 
 const phoneOf = (v: string) => {
@@ -86,7 +86,7 @@ function check(v: Values): Wrong {
 
 export default function AuditForm({ id }: { id?: string }) {
   const [step, setStep] = useState(0), [picked, setPicked] = useState(''), [wrong, setWrong] = useState<Wrong>({}), [busy, setBusy] = useState(false), [failed, setFailed] = useState(false)
-  const [v, setV] = useState<Values>({ kind: '', stuck: [], goal: '', now: [], name: '', business: '', phone: '', email: '', agree: false, website: '' })
+  const [v, setV] = useState<Values>({ kind: '', stuck: [], goal: [], now: [], name: '', business: '', phone: '', email: '', agree: false, website: '' })
   const box = useRef<HTMLDivElement>(null), pre = id || 'audit'
 
   const set = <K extends keyof Values>(k: K, x: Values[K]) => { setV((was) => ({ ...was, [k]: x })); setWrong((was) => ({ ...was, [k]: undefined })) }
@@ -95,16 +95,14 @@ export default function AuditForm({ id }: { id?: string }) {
     if ((box.current?.getBoundingClientRect().top ?? 100) < 80) box.current?.scrollIntoView({ block: 'start' })
   }
   const pick = (t: Tap, name: string) => {
-    if (t.key === 'stuck' || t.key === 'now') {
-      if (name === t.alone) { set(t.key, [name]); go(step + 1); return }
+    if (t.key !== 'kind') {
+      if (name === t.alone) { set(t.key, v[t.key].includes(name) ? [] : [name]); return }
       const was = v[t.key].filter((x) => x !== t.alone)
       set(t.key, was.includes(name) ? was.filter((x) => x !== name) : [...was, name])
       return
     }
-    if (t.key === 'kind') {
-      // Another kind of business has other answers, so the old ones go.
-      if (name !== picked) { setPicked(name); set('stuck', []); set('goal', ''); set('kind', name === OTHER ? '' : name) }
-    } else set(t.key, name)
+    // Another kind of business has other answers, so the old ones go.
+    if (name !== picked) { setPicked(name); set('stuck', []); set('goal', []); set('kind', name === OTHER ? '' : name) }
     go(step + 1)
   }
 
@@ -117,7 +115,7 @@ export default function AuditForm({ id }: { id?: string }) {
     const here = new URLSearchParams(window.location.search), from: Record<string, string> = {}
     for (const k of CARRY) { const x = here.get(k); if (x) from[k] = x }
     try {
-      const r = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, stuck: v.stuck.join(', '), now: v.now.join(', '), from, page: window.location.pathname }) })
+      const r = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, stuck: v.stuck.join(', '), goal: v.goal.join(', '), now: v.now.join(', '), from, page: window.location.pathname }) })
       if (!r.ok) throw new Error()
       const q = new URLSearchParams({ full_name: v.name.trim(), email: v.email.trim(), phone: v.phone, ...from })
       window.location.assign(`/schedule?${q}`)
@@ -166,7 +164,7 @@ export default function AuditForm({ id }: { id?: string }) {
           <p className="font-body text-[15px] text-[#A9A197] mt-2">{t.about}</p>
           <div className="flex-1 grid grid-cols-2 auto-rows-fr gap-2.5 mt-4">
             {t.picks.map(({ name, Icon }, n) => {
-              const on = t.key === 'kind' ? picked === name : t.key === 'goal' ? v.goal === name : v[t.key].includes(name)
+              const on = t.key === 'kind' ? picked === name : v[t.key].includes(name)
               return (
                 <button
                   key={name} type="button" onClick={() => pick(t, name)} aria-pressed={on}
@@ -181,7 +179,7 @@ export default function AuditForm({ id }: { id?: string }) {
           </div>
           {at > 0 && <div className="mt-2 -mb-2 h-[44px] flex items-center justify-between">
             {back(false)}
-            {t.many && (
+            {t.key !== 'kind' && (
               <button type="button" onClick={() => go(step + 1)} disabled={!v[t.key].length} className="inline-flex items-center gap-1.5 h-[44px] px-5 rounded-xl bg-inferno text-void font-display text-[22px] tracking-wide transition-colors hover:bg-blaze disabled:bg-[#2A2622] disabled:text-[#A9A197]">
                 Next <ArrowRight aria-hidden className="w-5 h-5" />
               </button>
