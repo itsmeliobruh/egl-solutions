@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     'Get in touch with EGL Marketing. Free consultations for local service businesses in Connecticut. Book a free Local Visibility Audit online.',
   alternates: { canonical: 'https://eglmarketing.co/contact' },
   openGraph: {
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Contact EGL Marketing',
     description: 'Book a free, no-pressure audit call with EGL Marketing. No obligation.',
     url: 'https://eglmarketing.co/contact',

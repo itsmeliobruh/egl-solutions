@@ -26,7 +26,7 @@ const serviceAreas: ServiceArea[] = [
     state: 'CT',
     description: 'Marketing solutions for home service and trade businesses in New Haven County, CT.',
     intro: `New Haven County stretches from the shoreline cities of New Haven and Milford up through densely populated suburbs like Hamden, North Haven, and Wallingford, representing one of Connecticut's largest concentrations of homeowners and commercial properties. For local service businesses in New Haven County, the opportunity is enormous, but so is the competition. EGL Marketing brings purpose-built marketing systems to trades businesses throughout New Haven County: websites that convert, lead generation campaigns that deliver consistent calls, and content creation that builds your brand in the communities you serve. From Waterbury in the north to Guilford and Madison on the shoreline, we help New Haven County contractors and service businesses grow predictably.`,
-    whyEGL: `New Haven County homeowners are online, searching for trusted local service providers every single day. EGL Marketing makes sure your business is the one they find. Our Google Ads, LSA campaigns, and SEO-optimized websites are built to drive inbound calls for trades businesses across New Haven County. We handle the marketing infrastructure so you can focus on the work.`,
+    whyEGL: `New Haven County homeowners are online, searching for trusted local service providers every single day. EGL Marketing makes sure your business is the one they find. Our videos, Facebook and Instagram ads, and websites are built to bring in calls for trades businesses across New Haven County. We handle the marketing infrastructure so you can focus on the work.`,
   },
   {
     slug: 'litchfield-county-ct',
@@ -53,7 +53,7 @@ const serviceAreas: ServiceArea[] = [
     state: 'CT',
     description: 'Digital marketing for local contractors and home service businesses in Tolland County, CT.',
     intro: `Tolland County is home to a growing population of homeowners spread across communities like Vernon, Ellington, Coventry, Mansfield, and the university town of Storrs. With steady residential growth and a mix of established neighborhoods and newer developments, Tolland County represents a consistent demand for home services, renovations, landscaping, HVAC, and more. EGL Marketing gives Tolland County service providers the kind of marketing infrastructure contractors in bigger markets rely on, helping local contractors get found online, generate steady leads, and build recognizable brands in the communities they serve.`,
-    whyEGL: `EGL Marketing understands the Tolland County market, smaller communities where reputation travels fast and online visibility can be the difference between a booked calendar and a slow month. Our websites, Google Ads, and content systems are built specifically for trades businesses that want to grow predictably right here in Tolland County.`,
+    whyEGL: `EGL Marketing understands the Tolland County market, smaller communities where reputation travels fast and online visibility can be the difference between a booked calendar and a slow month. Our videos, Facebook and Instagram ads, and websites are built specifically for trades businesses that want to grow predictably right here in Tolland County.`,
   },
   {
     slug: 'new-london-county-ct',
@@ -72,7 +72,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Marketing agency for local service businesses and contractors in Hartford, CT.',
-    intro: `Hartford, CT is one of New England's most densely populated cities, with aging housing stock, constant renovation demand, and thousands of property owners actively searching for reliable local contractors. For trades businesses operating in Hartford, visibility on Google is everything. EGL Marketing helps Hartford-based service businesses capture that demand with professionally built websites, targeted Google and Facebook ad campaigns, and automated lead follow-up that converts more inquiries into booked jobs. From the North End to the South End, from West Hartford border to East Hartford, our marketing systems are built for businesses competing in Hartford's fast-paced local market.`,
+    intro: `Hartford, CT is one of New England's most densely populated cities, with aging housing stock, constant renovation demand, and thousands of property owners actively searching for reliable local contractors. For trades businesses operating in Hartford, visibility on Google is everything. EGL Marketing helps Hartford-based service businesses capture that demand with professionally built websites, Facebook and Instagram ads, and automated lead follow-up that converts more inquiries into booked jobs. From the North End to the South End, from West Hartford border to East Hartford, our marketing systems are built for businesses competing in Hartford's fast-paced local market.`,
     whyEGL: `EGL Marketing is based right in Wethersfield, just minutes from Hartford. We understand the Hartford market: the zip codes, the competition, the platforms Hartford homeowners and property managers use when searching for services. We bring that local insight to every campaign we build for Hartford contractors.`,
   },
   {
@@ -81,8 +81,8 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Digital marketing for contractors and home service businesses in West Hartford, CT.',
-    intro: `West Hartford is one of Connecticut's most desirable towns: high incomes, high property values, and homeowners who invest seriously in their homes. For trades businesses, West Hartford represents premium customers who will pay for quality work from businesses they trust. The challenge is being found before the competition. EGL Marketing builds marketing systems specifically for service businesses targeting the West Hartford market: high-converting websites that rank on Google, Google Ads and LSA campaigns that put your business at the top of search results, and social media content that builds brand recognition among West Hartford homeowners before they ever need to search.`,
-    whyEGL: `We're based minutes away in Wethersfield and know what it takes to win in this market. West Hartford homeowners research extensively before hiring. Our content and SEO strategies make sure your business is what they find and what they choose.`,
+    intro: `West Hartford is one of Connecticut's most desirable towns: high incomes, high property values, and homeowners who invest seriously in their homes. For trades businesses, West Hartford represents premium customers who will pay for quality work from businesses they trust. The challenge is being found before the competition. EGL Marketing builds marketing systems specifically for service businesses targeting the West Hartford market: high-converting websites, Facebook and Instagram ads that put your business in front of local homeowners, and social media content that builds brand recognition among West Hartford homeowners before they ever need to search.`,
+    whyEGL: `We're based minutes away in Wethersfield and know what it takes to win in this market. West Hartford homeowners research extensively before hiring. Our videos, ads and Google profile work make sure your business is what they find and what they choose.`,
   },
   {
     slug: 'wethersfield-ct',
@@ -99,7 +99,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Marketing for home service and trade businesses in Newington, CT.',
-    intro: `Newington, CT is a thriving central Connecticut town with a strong mix of residential neighborhoods and commercial corridors. Homeowners in Newington invest consistently in home maintenance, renovation, and improvement: creating steady demand for HVAC, plumbing, electrical, landscaping, roofing, and general contracting services. EGL Marketing builds marketing systems for Newington-area service businesses that generate consistent inbound leads: SEO-optimized websites, Google and Facebook ad campaigns targeting Newington homeowners, and content creation that builds trust before the first call. We help Newington contractors compete effectively online and fill their calendars with quality local jobs.`,
+    intro: `Newington, CT is a thriving central Connecticut town with a strong mix of residential neighborhoods and commercial corridors. Homeowners in Newington invest consistently in home maintenance, renovation, and improvement: creating steady demand for HVAC, plumbing, electrical, landscaping, roofing, and general contracting services. EGL Marketing builds marketing systems for Newington-area service businesses that generate consistent inbound leads: clear, fast websites, Facebook and Instagram ads for Newington homeowners, and content creation that builds trust before the first call. We help Newington contractors compete effectively online and fill their calendars with quality local jobs.`,
     whyEGL: `Newington is right in our backyard. EGL Marketing operates out of neighboring Wethersfield, giving us a true local perspective on the Newington market. We know the neighborhoods, the competition, and the customers your business needs to reach.`,
   },
   {
@@ -108,7 +108,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Local service business marketing in Berlin, CT | EGL Marketing.',
-    intro: `Berlin, CT sits at the geographic heart of Connecticut, making it a strategic base for trades businesses that serve the greater Hartford County and New Haven County regions. With a growing residential base and strong demand for home services, Berlin-area contractors have real opportunity to capture local market share. EGL Marketing helps Berlin service businesses build the digital infrastructure they need to compete: a high-converting website, Google and LSA campaigns targeting Berlin homeowners, and consistent social media content that keeps your brand visible in a community where reputation drives referrals.`,
+    intro: `Berlin, CT sits at the geographic heart of Connecticut, making it a strategic base for trades businesses that serve the greater Hartford County and New Haven County regions. With a growing residential base and strong demand for home services, Berlin-area contractors have real opportunity to capture local market share. EGL Marketing helps Berlin service businesses build the digital infrastructure they need to compete: a high-converting website, Facebook and Instagram ads for Berlin homeowners, and consistent social media content that keeps your brand visible in a community where reputation drives referrals.`,
     whyEGL: `EGL Marketing specializes in marketing for local service businesses exactly like the ones operating out of Berlin, CT. We build systems designed to generate consistent leads, automate follow-up, and build your reputation online, so you stay busy all year.`,
   },
   {
@@ -144,7 +144,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Local marketing for contractors and home service businesses in Manchester, CT.',
-    intro: `Manchester, CT is one of Hartford County's largest and most active towns, a diverse, growing community with strong residential neighborhoods and a constant demand for home services. Contractors serving Manchester face real competition online, where homeowners increasingly turn to Google to find and evaluate local service providers. EGL Marketing builds the marketing foundation that Manchester-area businesses need to compete: optimized websites, Google and Facebook ad campaigns, automated lead capture, and social media content that builds trust with Manchester homeowners before they ever pick up the phone.`,
+    intro: `Manchester, CT is one of Hartford County's largest and most active towns, a diverse, growing community with strong residential neighborhoods and a constant demand for home services. Contractors serving Manchester face real competition online, where homeowners increasingly turn to Google to find and evaluate local service providers. EGL Marketing builds the marketing foundation that Manchester-area businesses need to compete: optimized websites, Facebook and Instagram ads, automated lead capture, and social media content that builds trust with Manchester homeowners before they ever pick up the phone.`,
     whyEGL: `From Buckland Hills to Center Street, EGL Marketing understands the Manchester market. We build marketing systems for trades businesses that want to generate consistent leads and become the known name for their service in Manchester and the surrounding area.`,
   },
   {
@@ -153,7 +153,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Digital marketing for home service and trade businesses in Enfield, CT.',
-    intro: `Enfield, CT is a large northern Hartford County town with a strong mix of residential neighborhoods, commercial areas, and a steady base of homeowners seeking reliable local contractors. For service businesses in Enfield, the path to growth runs through digital visibility: being found on Google, staying top-of-mind on social media, and having a website that converts visitors into calls. EGL Marketing provides Enfield contractors with complete marketing systems that cover every piece of that equation: from high-converting websites to targeted Google Ads campaigns and short-form video content that builds credibility in the Enfield community.`,
+    intro: `Enfield, CT is a large northern Hartford County town with a strong mix of residential neighborhoods, commercial areas, and a steady base of homeowners seeking reliable local contractors. For service businesses in Enfield, the path to growth runs through digital visibility: being found on Google, staying top-of-mind on social media, and having a website that converts visitors into calls. EGL Marketing provides Enfield contractors with complete marketing systems that cover every piece of that equation: from high-converting websites to targeted Facebook and Instagram ads and short-form video content that builds credibility in the Enfield community.`,
     whyEGL: `EGL Marketing works with trades businesses throughout Hartford County, including Enfield, and we understand what drives leads in northern Connecticut. Our marketing systems are built to deliver consistent results in markets exactly like Enfield's.`,
   },
   {
@@ -162,7 +162,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Marketing systems for local service businesses in Bloomfield, CT.',
-    intro: `Bloomfield, CT is an established Hartford County town with strong residential neighborhoods and homeowners who rely on local service businesses for everything from HVAC and plumbing to landscaping and renovations. For trades businesses serving Bloomfield, online visibility is the gateway to consistent work. EGL Marketing builds marketing systems that put Bloomfield service businesses in front of the right customers: SEO-optimized websites, Google and Facebook ad campaigns targeting the Bloomfield area, and content creation that builds your brand in the community you serve.`,
+    intro: `Bloomfield, CT is an established Hartford County town with strong residential neighborhoods and homeowners who rely on local service businesses for everything from HVAC and plumbing to landscaping and renovations. For trades businesses serving Bloomfield, online visibility is the gateway to consistent work. EGL Marketing builds marketing systems that put Bloomfield service businesses in front of the right customers: clear, fast websites, Facebook and Instagram ads for the Bloomfield area, and content creation that builds your brand in the community you serve.`,
     whyEGL: `Based in neighboring Wethersfield, EGL Marketing brings true local perspective to marketing for Bloomfield trades businesses. We understand this market and build systems that generate real results.`,
   },
   {
@@ -171,7 +171,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Marketing for contractors and home service businesses in Windsor, CT.',
-    intro: `Windsor, CT is one of Connecticut's oldest towns and a steadily growing Hartford County community with strong homeownership rates and consistent demand for local service businesses. Whether you're a Windsor-based HVAC company, plumber, landscaper, or general contractor, EGL Marketing builds the marketing systems you need to be found online and convert more local searches into booked jobs. From website design and SEO to paid advertising and social media content, we cover every piece of your digital presence.`,
+    intro: `Windsor, CT is one of Connecticut's oldest towns and a steadily growing Hartford County community with strong homeownership rates and consistent demand for local service businesses. Whether you're a Windsor-based HVAC company, plumber, landscaper, or general contractor, EGL Marketing builds the marketing systems you need to be found online and convert more local searches into booked jobs. From your website and Google profile to Facebook and Instagram ads and social media content, we cover every piece of your digital presence.`,
     whyEGL: `EGL Marketing serves the full Hartford County corridor, including Windsor, and we bring the same marketing systems to Windsor-area businesses that we build for contractors across the region.`,
   },
   {
@@ -189,7 +189,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Marketing for local service businesses in Avon, CT | EGL Marketing.',
-    intro: `Avon, CT is a prosperous Hartford County suburb with high property values and homeowners who expect the best from local service providers. Trades businesses serving Avon have access to a premium market, but only if potential customers can find them first. EGL Marketing builds marketing systems for Avon-area contractors that establish credibility, drive local search visibility, and generate consistent inbound leads. From a polished, high-converting website to Google Ads targeting Avon homeowners, we build the digital infrastructure that positions your business as Avon's go-to choice in your trade.`,
+    intro: `Avon, CT is a prosperous Hartford County suburb with high property values and homeowners who expect the best from local service providers. Trades businesses serving Avon have access to a premium market, but only if potential customers can find them first. EGL Marketing builds marketing systems for Avon-area contractors that establish credibility, drive local search visibility, and generate consistent inbound leads. From a polished, high-converting website to Facebook and Instagram ads for Avon homeowners, we build the digital infrastructure that positions your business as Avon's go-to choice in your trade.`,
     whyEGL: `EGL Marketing understands the expectations of customers in upscale Hartford County markets like Avon. We build marketing systems that match the premium nature of the market: professional, credible, and consistently visible.`,
   },
   {
@@ -225,7 +225,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Hartford County',
     state: 'CT',
     description: 'Marketing agency for contractors and home service businesses in Bristol, CT.',
-    intro: `Bristol, CT is a mid-size Hartford County city with a diverse, active residential base and steady demand for home services year-round. For contractors serving Bristol, building a strong online presence is the key to standing out among a crowded field of local competitors. EGL Marketing provides Bristol-area service businesses with complete marketing systems: high-converting websites, Google and Facebook ad campaigns, reputation management to build your review profile, and short-form video content that showcases your work to Bristol homeowners on social media.`,
+    intro: `Bristol, CT is a mid-size Hartford County city with a diverse, active residential base and steady demand for home services year-round. For contractors serving Bristol, building a strong online presence is the key to standing out among a crowded field of local competitors. EGL Marketing provides Bristol-area service businesses with complete marketing systems: high-converting websites, Facebook and Instagram ads, reputation management to build your review profile, and short-form video content that showcases your work to Bristol homeowners on social media.`,
     whyEGL: `We build marketing systems for trades businesses operating in markets exactly like Bristol: competitive, high-demand, and increasingly driven by online search. EGL Marketing has the systems and local knowledge to help Bristol contractors grow predictably.`,
   },
   {
@@ -245,7 +245,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New Haven County',
     state: 'CT',
     description: 'Marketing for contractors and home service businesses in New Haven, CT.',
-    intro: `New Haven, CT is a major Connecticut city with a large, diverse population and constant demand for home services across every trade category. From Yale-adjacent neighborhoods undergoing renovation to long-established residential areas requiring regular maintenance, New Haven service businesses operate in one of the state's highest-volume local markets. EGL Marketing helps New Haven contractors cut through the competition with high-converting websites, Google and Facebook ad campaigns targeted to New Haven homeowners, and automated systems that capture and follow up on every lead before competitors have a chance to respond.`,
+    intro: `New Haven, CT is a major Connecticut city with a large, diverse population and constant demand for home services across every trade category. From Yale-adjacent neighborhoods undergoing renovation to long-established residential areas requiring regular maintenance, New Haven service businesses operate in one of the state's highest-volume local markets. EGL Marketing helps New Haven contractors cut through the competition with high-converting websites, Facebook and Instagram ads targeted to New Haven homeowners, and automated systems that capture and follow up on every lead before competitors have a chance to respond.`,
     whyEGL: `New Haven is a competitive market where digital visibility directly translates to job volume. EGL Marketing builds the marketing systems that put New Haven service businesses at the top of local search, generate consistent inbound calls, and build lasting brand recognition.`,
   },
   {
@@ -263,7 +263,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New Haven County',
     state: 'CT',
     description: 'Marketing systems for local service businesses in Hamden, CT.',
-    intro: `Hamden, CT is one of New Haven County's largest suburban towns: a community of diverse neighborhoods, strong homeownership, and consistent demand for skilled local contractors. From HVAC and plumbing to landscaping and remodeling, Hamden homeowners regularly need reliable local service providers. EGL Marketing builds marketing systems that put Hamden-area trades businesses front and center when those homeowners search: SEO-optimized websites, Google Ads campaigns, and social media content that builds brand recognition in the Hamden community.`,
+    intro: `Hamden, CT is one of New Haven County's largest suburban towns: a community of diverse neighborhoods, strong homeownership, and consistent demand for skilled local contractors. From HVAC and plumbing to landscaping and remodeling, Hamden homeowners regularly need reliable local service providers. EGL Marketing builds marketing systems that put Hamden-area trades businesses front and center when those homeowners search: clear, fast websites, Facebook and Instagram ads, and social media content that builds brand recognition in the Hamden community.`,
     whyEGL: `Hamden is a high-demand suburban market where the businesses with the best digital presence win the most work. EGL Marketing builds that presence for Hamden service businesses, from the ground up or as a major upgrade to what you currently have.`,
   },
   {
@@ -299,7 +299,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New Haven County',
     state: 'CT',
     description: 'Marketing systems for contractors and home service businesses in Branford, CT.',
-    intro: `Branford, CT is a desirable shoreline New Haven County town with a mix of coastal and inland residential neighborhoods and strong, consistent demand for local service businesses. EGL Marketing helps Branford-area contractors build the digital infrastructure they need to compete: SEO-optimized websites that rank for local search terms, paid advertising targeting Branford homeowners, and short-form content that builds brand awareness in this tight-knit shoreline community.`,
+    intro: `Branford, CT is a desirable shoreline New Haven County town with a mix of coastal and inland residential neighborhoods and strong, consistent demand for local service businesses. EGL Marketing helps Branford-area contractors build the digital infrastructure they need to compete: clear, fast websites, Facebook and Instagram ads for Branford homeowners, and short-form content that builds brand awareness in this tight-knit shoreline community.`,
     whyEGL: `EGL Marketing serves New Haven County trades businesses with marketing systems built for local markets. Branford's blend of premium coastal properties and established neighborhoods creates ideal conditions for our lead generation and content strategies.`,
   },
   {
@@ -308,7 +308,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New Haven County',
     state: 'CT',
     description: 'Marketing for contractors and service businesses in Waterbury, CT.',
-    intro: `Waterbury, CT is one of Connecticut's largest cities, a high-volume market with aging housing stock, active commercial corridors, and constant demand for HVAC, plumbing, electrical, roofing, and renovation services. For trades businesses operating in Waterbury, the opportunity is significant, but so is the competition. EGL Marketing helps Waterbury service companies stand out with high-converting websites, Google and Facebook ad campaigns, and automated lead capture systems that keep your pipeline full even when you're busy on the job.`,
+    intro: `Waterbury, CT is one of Connecticut's largest cities, a high-volume market with aging housing stock, active commercial corridors, and constant demand for HVAC, plumbing, electrical, roofing, and renovation services. For trades businesses operating in Waterbury, the opportunity is significant, but so is the competition. EGL Marketing helps Waterbury service companies stand out with high-converting websites, Facebook and Instagram ads, and automated lead capture systems that keep your pipeline full even when you're busy on the job.`,
     whyEGL: `EGL Marketing builds marketing systems for high-volume markets like Waterbury where consistent lead generation is critical to business growth. We help Waterbury contractors dominate local search and build lasting brand recognition.`,
   },
   {
@@ -317,7 +317,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New Haven County',
     state: 'CT',
     description: 'Marketing for home service and trade businesses in Shelton, CT.',
-    intro: `Shelton, CT is one of Connecticut's fastest-growing cities, a New Haven County community where new residential development and established neighborhoods create consistent, year-round demand for local service businesses. EGL Marketing helps Shelton-area contractors build marketing systems that capture that demand: optimized websites, targeted Google Ads, and social media content that builds brand recognition among Shelton's growing homeowner base.`,
+    intro: `Shelton, CT is one of Connecticut's fastest-growing cities, a New Haven County community where new residential development and established neighborhoods create consistent, year-round demand for local service businesses. EGL Marketing helps Shelton-area contractors build marketing systems that capture that demand: optimized websites, Facebook and Instagram ads, and social media content that builds brand recognition among Shelton's growing homeowner base.`,
     whyEGL: `In a growing market like Shelton, the service businesses that establish digital visibility early win disproportionately. EGL Marketing helps Shelton contractors build that foundation before the competition catches up.`,
   },
   {
@@ -346,7 +346,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Litchfield County',
     state: 'CT',
     description: 'Marketing for local service businesses and contractors in New Milford, CT.',
-    intro: `New Milford, CT is one of Litchfield County's largest and most active towns, a growing community with strong residential neighborhoods, a thriving downtown, and consistent demand for local home service businesses. For contractors serving New Milford and the surrounding Litchfield County area, EGL Marketing provides the complete marketing infrastructure needed to generate consistent local leads: professional websites, Google and Facebook ad campaigns, and social media content that builds brand recognition in the New Milford community.`,
+    intro: `New Milford, CT is one of Litchfield County's largest and most active towns, a growing community with strong residential neighborhoods, a thriving downtown, and consistent demand for local home service businesses. For contractors serving New Milford and the surrounding Litchfield County area, EGL Marketing provides the complete marketing infrastructure needed to generate consistent local leads: professional websites, Facebook and Instagram ads, and social media content that builds brand recognition in the New Milford community.`,
     whyEGL: `EGL Marketing brings local service business marketing to Litchfield County markets like New Milford. Our systems are designed for towns and regions exactly like this one: strong local identity, word-of-mouth culture, and growing digital search behavior.`,
   },
   {
@@ -355,7 +355,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Fairfield County',
     state: 'CT',
     description: 'Marketing agency for contractors and home service businesses in Danbury, CT.',
-    intro: `Danbury, CT is one of Connecticut's fastest-growing cities, a Fairfield County hub with a booming residential market, diverse population, and strong demand for HVAC, plumbing, electrical, roofing, landscaping, and general contracting services. For service businesses serving Danbury, digital marketing is the most efficient path to consistent growth. EGL Marketing builds marketing systems for Danbury-area contractors: high-converting websites that rank locally, Google Ads and LSA campaigns that capture high-intent searchers, and social media content that builds brand recognition in this competitive market.`,
+    intro: `Danbury, CT is one of Connecticut's fastest-growing cities, a Fairfield County hub with a booming residential market, diverse population, and strong demand for HVAC, plumbing, electrical, roofing, landscaping, and general contracting services. For service businesses serving Danbury, digital marketing is the most efficient path to consistent growth. EGL Marketing builds marketing systems for Danbury-area contractors: high-converting websites, Facebook and Instagram ads that reach local homeowners, and social media content that builds brand recognition in this competitive market.`,
     whyEGL: `Danbury is a high-growth market where digital visibility is the key to winning jobs. EGL Marketing builds the marketing infrastructure that Danbury trades businesses need to compete effectively and fill their calendars with consistent local work.`,
   },
 
@@ -366,7 +366,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Middlesex County',
     state: 'CT',
     description: 'Marketing for contractors and home service businesses in Middletown, CT.',
-    intro: `Middletown, CT is the largest city in Middlesex County and a thriving Connecticut River community with strong residential neighborhoods, Wesleyan University, and a diverse, active population. For service businesses operating in Middletown, the demand for HVAC, plumbing, electrical, roofing, and renovation work is constant. EGL Marketing builds marketing systems for Middletown-area contractors that generate consistent local leads: SEO-optimized websites, Google and Facebook ad campaigns, and reputation management that builds the review profile customers look for before they hire.`,
+    intro: `Middletown, CT is the largest city in Middlesex County and a thriving Connecticut River community with strong residential neighborhoods, Wesleyan University, and a diverse, active population. For service businesses operating in Middletown, the demand for HVAC, plumbing, electrical, roofing, and renovation work is constant. EGL Marketing builds marketing systems for Middletown-area contractors that generate consistent local leads: clear, fast websites, Facebook and Instagram ads, and reputation management that builds the review profile customers look for before they hire.`,
     whyEGL: `EGL Marketing serves Middlesex County businesses with marketing systems built for the local service space. Middletown is a strong market for trades businesses that invest in digital visibility, and we build that visibility from the ground up.`,
   },
   {
@@ -395,7 +395,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Tolland County',
     state: 'CT',
     description: 'Marketing for contractors and home service businesses in Vernon, CT.',
-    intro: `Vernon, CT, including the Rockville district, is Tolland County's most populous town and a growing community with strong residential neighborhoods and consistent demand for local service businesses. For trades companies based in or serving Vernon, EGL Marketing provides complete marketing systems: high-converting websites, targeted Google and Facebook ad campaigns, and social media content that builds brand recognition among Vernon homeowners. We help Vernon-area service businesses generate consistent leads and compete effectively in the Tolland County market.`,
+    intro: `Vernon, CT, including the Rockville district, is Tolland County's most populous town and a growing community with strong residential neighborhoods and consistent demand for local service businesses. For trades companies based in or serving Vernon, EGL Marketing provides complete marketing systems: high-converting websites, Facebook and Instagram ads, and social media content that builds brand recognition among Vernon homeowners. We help Vernon-area service businesses generate consistent leads and compete effectively in the Tolland County market.`,
     whyEGL: `EGL Marketing serves Tolland County businesses with marketing systems that actually move the needle. Vernon is a strong market for local service businesses that invest in digital visibility, and we help you capture that demand.`,
   },
   {
@@ -413,7 +413,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Tolland County',
     state: 'CT',
     description: 'Marketing systems for contractors and home service businesses in Mansfield, CT.',
-    intro: `Mansfield, CT, home to the University of Connecticut in Storrs, is a Tolland County town with a unique blend of university community and established residential neighborhoods. For service businesses operating in Mansfield, the combination of student housing, faculty residences, and long-term homeowners creates diverse and consistent demand. EGL Marketing builds marketing systems for Mansfield-area contractors that reach the right customers: targeted digital advertising, SEO-optimized websites, and content that builds credibility in the Mansfield and Storrs community.`,
+    intro: `Mansfield, CT, home to the University of Connecticut in Storrs, is a Tolland County town with a unique blend of university community and established residential neighborhoods. For service businesses operating in Mansfield, the combination of student housing, faculty residences, and long-term homeowners creates diverse and consistent demand. EGL Marketing builds marketing systems for Mansfield-area contractors that reach the right customers: Facebook and Instagram ads, clear, fast websites, and content that builds credibility in the Mansfield and Storrs community.`,
     whyEGL: `Mansfield and the greater Storrs area offer real opportunity for trades businesses with the right digital presence. EGL Marketing helps Tolland County service companies capture that market with marketing systems built for local service businesses.`,
   },
 
@@ -424,7 +424,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New London County',
     state: 'CT',
     description: 'Marketing for contractors and service businesses in New London, CT.',
-    intro: `New London, CT is a historic Connecticut city with a large, diverse population and consistent demand for local service businesses across every trade category. With aging housing stock, active commercial corridors, and a waterfront community undergoing revitalization, New London offers real opportunity for contractors and service businesses that invest in their visibility. EGL Marketing builds marketing systems for New London-area trades companies: optimized websites, Google and Facebook ad campaigns targeting New London homeowners, and automated lead capture that keeps your pipeline full year-round.`,
+    intro: `New London, CT is a historic Connecticut city with a large, diverse population and consistent demand for local service businesses across every trade category. With aging housing stock, active commercial corridors, and a waterfront community undergoing revitalization, New London offers real opportunity for contractors and service businesses that invest in their visibility. EGL Marketing builds marketing systems for New London-area trades companies: optimized websites, Facebook and Instagram ads for New London homeowners, and automated lead capture that keeps your pipeline full year-round.`,
     whyEGL: `EGL Marketing brings its marketing systems to New London County service businesses. We understand the southeastern Connecticut market and build strategies designed to generate consistent leads for local trades companies.`,
   },
   {
@@ -433,7 +433,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New London County',
     state: 'CT',
     description: 'Digital marketing for home service businesses and contractors in Norwich, CT.',
-    intro: `Norwich, CT is a central New London County city with strong residential neighborhoods, active commercial development, and consistent demand for local service businesses. For trades companies serving Norwich, digital marketing is the most reliable path to consistent growth. EGL Marketing builds marketing systems for Norwich-area contractors that generate steady inbound leads: high-converting websites, Google Ads and LSA campaigns targeting Norwich homeowners, and social media content that builds your brand in this active northeastern Connecticut market.`,
+    intro: `Norwich, CT is a central New London County city with strong residential neighborhoods, active commercial development, and consistent demand for local service businesses. For trades companies serving Norwich, digital marketing is the most reliable path to consistent growth. EGL Marketing builds marketing systems for Norwich-area contractors that generate steady inbound leads: high-converting websites, Facebook and Instagram ads for Norwich homeowners, and social media content that builds your brand in this active northeastern Connecticut market.`,
     whyEGL: `EGL Marketing serves New London County service businesses with the same marketing systems we build for contractors throughout Connecticut. Norwich is a strong market, and we help local contractors capture it.`,
   },
   {
@@ -442,7 +442,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'New London County',
     state: 'CT',
     description: 'Marketing for home service businesses and contractors in Groton, CT.',
-    intro: `Groton, CT is a large New London County town with a strong residential and military community, home to the Naval Submarine Base New London and thousands of homeowners who need reliable local service providers. For trades businesses operating in Groton, EGL Marketing builds the complete marketing infrastructure needed to capture this demand: professional websites, Google and Facebook ad campaigns, and content creation that builds brand recognition among Groton homeowners and the broader southeastern Connecticut community.`,
+    intro: `Groton, CT is a large New London County town with a strong residential and military community, home to the Naval Submarine Base New London and thousands of homeowners who need reliable local service providers. For trades businesses operating in Groton, EGL Marketing builds the complete marketing infrastructure needed to capture this demand: professional websites, Facebook and Instagram ads, and content creation that builds brand recognition among Groton homeowners and the broader southeastern Connecticut community.`,
     whyEGL: `Groton's unique community of military families, long-term residents, and coastal homeowners creates consistent demand for trusted local service businesses. EGL Marketing builds the marketing systems that help Groton contractors become those trusted names.`,
   },
   {
@@ -471,7 +471,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Windham County',
     state: 'CT',
     description: 'Marketing for contractors and home service businesses in Willimantic, CT.',
-    intro: `Willimantic, CT, the commercial heart of Windham County, is a growing northeastern Connecticut community with aging housing and consistent demand for local service businesses. For trades companies operating in or expanding into the Windham County market, EGL Marketing provides the complete marketing systems needed to generate local leads: websites optimized for Willimantic and Windham County searches, Google Ads targeting local homeowners, and social media content that builds brand recognition in this underserved digital market.`,
+    intro: `Willimantic, CT, the commercial heart of Windham County, is a growing northeastern Connecticut community with aging housing and consistent demand for local service businesses. For trades companies operating in or expanding into the Windham County market, EGL Marketing provides the complete marketing systems needed to generate local leads: websites optimized for Willimantic and Windham County searches, Facebook and Instagram ads for local homeowners, and social media content that builds brand recognition in this underserved digital market.`,
     whyEGL: `Windham County represents real opportunity for trades businesses willing to invest in digital visibility. EGL Marketing helps service companies throughout northeastern Connecticut build the marketing foundation that generates consistent local work.`,
   },
   {
@@ -500,7 +500,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Fairfield County',
     state: 'CT',
     description: 'Digital marketing for trade and home service businesses in Bridgeport, CT.',
-    intro: `Bridgeport, CT is the largest city in Connecticut, a high-volume Fairfield County market with aging housing, active commercial corridors, and constant demand for home services across every trade category. For service businesses operating in Bridgeport, the volume of potential customers is enormous, but capturing that demand requires strong digital visibility. EGL Marketing builds marketing systems for Bridgeport contractors: optimized websites, Google Ads and LSA campaigns, Facebook advertising, and automated lead follow-up that ensures no opportunity goes unanswered.`,
+    intro: `Bridgeport, CT is the largest city in Connecticut, a high-volume Fairfield County market with aging housing, active commercial corridors, and constant demand for home services across every trade category. For service businesses operating in Bridgeport, the volume of potential customers is enormous, but capturing that demand requires strong digital visibility. EGL Marketing builds marketing systems for Bridgeport contractors: clear, fast websites, Facebook and Instagram ads, and automated lead follow-up that ensures no opportunity goes unanswered.`,
     whyEGL: `High-volume markets like Bridgeport reward the service businesses that invest in consistent lead generation. EGL Marketing builds the infrastructure that keeps Bridgeport contractors consistently busy.`,
   },
   {
@@ -509,7 +509,7 @@ const serviceAreas: ServiceArea[] = [
     county: 'Fairfield County',
     state: 'CT',
     description: 'Marketing for contractors and home service businesses in Norwalk, CT.',
-    intro: `Norwalk, CT is a thriving Fairfield County coastal city with a diverse mix of premium neighborhoods, waterfront properties, and established residential areas. Homeowners in Norwalk invest significantly in their properties and search Google regularly for reliable local contractors. EGL Marketing builds marketing systems that position Norwalk service businesses at the top of those searches: SEO-optimized websites, targeted Google and Facebook ad campaigns, and reputation management that builds the strong review profile Norwalk customers expect to see before they hire.`,
+    intro: `Norwalk, CT is a thriving Fairfield County coastal city with a diverse mix of premium neighborhoods, waterfront properties, and established residential areas. Homeowners in Norwalk invest significantly in their properties and search Google regularly for reliable local contractors. EGL Marketing builds marketing systems that position Norwalk service businesses at the top of those searches: clear, fast websites, Facebook and Instagram ads, and reputation management that builds the strong review profile Norwalk customers expect to see before they hire.`,
     whyEGL: `Norwalk is a premium coastal market where professional digital presence directly translates to premium customers and higher-value jobs. EGL Marketing builds that presence for Norwalk-area service businesses.`,
   },
   {
@@ -574,7 +574,7 @@ const serviceAreas: ServiceArea[] = [
     county: undefined,
     state: 'MA',
     description: 'Marketing for home service businesses and contractors in West Springfield, MA.',
-    intro: `West Springfield, MA is a thriving western Massachusetts community just across the river from Springfield, a town with strong residential neighborhoods, active commercial corridors, and consistent demand for local service businesses. For contractors serving West Springfield, EGL Marketing provides the complete digital marketing infrastructure needed to generate consistent local leads: high-converting websites, Google Ads and LSA campaigns, and content creation that builds brand recognition in the West Springfield community.`,
+    intro: `West Springfield, MA is a thriving western Massachusetts community just across the river from Springfield, a town with strong residential neighborhoods, active commercial corridors, and consistent demand for local service businesses. For contractors serving West Springfield, EGL Marketing provides the complete digital marketing infrastructure needed to generate consistent local leads: high-converting websites, Facebook and Instagram ads, and content creation that builds brand recognition in the West Springfield community.`,
     whyEGL: `EGL Marketing extends its Connecticut marketing expertise to western Massachusetts, serving border-market businesses like those in West Springfield. Our systems for local service businesses are built to work just as well in this market.`,
   },
   {

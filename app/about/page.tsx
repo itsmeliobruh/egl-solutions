@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     'EGL Marketing is a results-driven marketing agency based in Wethersfield, CT helping local service businesses grow with websites, lead generation, AI automation, and content creation.',
   alternates: { canonical: 'https://eglmarketing.co/about' },
   openGraph: {
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }],
     title: 'About EGL Marketing | Wethersfield, CT Marketing Agency',
     description: 'Based in Wethersfield, CT. We help local service businesses grow with marketing systems that actually deliver results.',
     url: 'https://eglmarketing.co/about',

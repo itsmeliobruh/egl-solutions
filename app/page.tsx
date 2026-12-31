@@ -17,7 +17,6 @@ export const metadata: Metadata = {
     title: 'EGL Marketing | Done-For-You Growth Systems for Local Businesses',
     description: 'Turn more attention into booked appointments. Video content, Facebook and Instagram ads, Google and websites for local businesses in Connecticut.',
     url: 'https://eglmarketing.co',
-    images: [{ url: 'https://eglmarketing.co/og-image.png', width: 1200, height: 630 }],
   },
 }
 

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     'contractor marketing',
     'trades marketing',
   ],
-  metadataBase: new URL('https://eglmarketing.co'),
+  metadataBase: new URL('https://www.eglmarketing.co'),
   openGraph: {
     siteName: 'EGL Marketing',
     type: 'website',

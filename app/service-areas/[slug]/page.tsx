@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: `https://eglmarketing.co/service-areas/${area.slug}` },
     openGraph: {
+      images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }],
       title: `${title} | EGL Marketing`,
       description,
       url: `https://eglmarketing.co/service-areas/${area.slug}`,

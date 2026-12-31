@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     'EGL Marketing serves local service businesses throughout Connecticut: Hartford County, New Haven County, Litchfield, Middlesex, Tolland, New London, Fairfield, and western Massachusetts.',
   alternates: { canonical: 'https://eglmarketing.co/service-areas' },
   openGraph: {
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }],
     title: 'Service Areas | EGL Marketing',
     description: 'Marketing systems for local service businesses throughout Connecticut and western Massachusetts.',
     url: 'https://eglmarketing.co/service-areas',

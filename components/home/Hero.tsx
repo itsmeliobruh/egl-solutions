@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion } from 'framer-motion'
 import AuditForm from '@/components/home/AuditForm'
 import ChatCTACard from '@/components/shared/ChatCTACard'
 import { LEAD_FORM_ENABLED, openChatWidget } from '@/lib/siteConfig'
@@ -21,7 +20,7 @@ const DEFAULTS: HeroData = {
   ctaSecondary: 'VIEW PRICING',
 }
 
-// Hero copy lives here in code.
+// Hero copy lives here in code. Nothing here fades in: it has to be readable before the scripts load.
 export default function Hero(_props: { data?: HeroData | null }) {
   const d = DEFAULTS
   // The desktop form card is scaled to exactly this block's height so the two columns line up.
@@ -57,10 +56,7 @@ export default function Hero(_props: { data?: HeroData | null }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <div ref={textBlockRef}>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+            <h1
               className="font-display text-[clamp(32px,10vw,48px)] sm:text-6xl lg:text-7xl text-bone leading-tight tracking-wider mb-3"
             >
               {/* Phones: 4 lines with COMPETITORS on an orange bar. sm and up: natural wrap. */}
@@ -76,22 +72,16 @@ export default function Hero(_props: { data?: HeroData | null }) {
               </span>
               <br className="sm:hidden" />{' '}
               {d.headlineL5}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+            <p
               className="font-body text-light/80 text-base lg:text-lg leading-relaxed mb-4 lg:mb-0 lg:max-w-lg"
             >
               {d.subtext}
-            </motion.p>
+            </p>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.3 }}
+            <div
               className="flex flex-col sm:flex-row gap-3 mb-0"
             >
               <button
@@ -109,43 +99,30 @@ export default function Hero(_props: { data?: HeroData | null }) {
               >
                 SEE HOW IT WORKS ↓
               </button>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.4 }}
-            >
+            <div>
               <ScrollArrows className="lg:hidden" />
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
+            <div
               className="lg:hidden"
             >
               {LEAD_FORM_ENABLED ? <AuditForm id="contact-form" /> : <ChatCTACard />}
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <div
             className="hidden lg:block"
           >
             {LEAD_FORM_ENABLED
               ? <AuditForm />
               : <ChatCTACard />}
-          </motion.div>
+          </div>
         </div>
 
         {/* Stats bar + See how it works */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.6 }}
+        <div
           className="mt-6 pt-6 border-t border-[#2A2320]"
         >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#2A2320] rounded-lg overflow-hidden mb-8 lg:mb-0 lg:bg-transparent lg:gap-6 lg:rounded-none lg:overflow-visible">
@@ -175,7 +152,7 @@ export default function Hero(_props: { data?: HeroData | null }) {
             </button>
           </div>
 
-        </motion.div>
+        </div>
       </div>
     </section>
   )

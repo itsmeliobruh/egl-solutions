@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { elsewhere, tooMany, who } from '@/lib/brake'
 
 // Takes a lead from EGL's own audit form and hands it to GoHighLevel: the workflow "EGL | Website Audit Form" starts from this
 // address, makes or updates the contact and tells the team. The address is a private setting on Vercel (GHL_AUDIT_HOOK), never in this code: the repo is public.
@@ -13,6 +14,7 @@ export async function POST(req: Request) {
   if (!b || typeof b !== 'object') return NextResponse.json({ ok: false }, { status: 400 })
   // Only a robot fills in the hidden box. It gets a yes, and nothing is sent.
   if (words(b.website, 200)) return NextResponse.json({ ok: true })
+  if (elsewhere(req) || tooMany('audit', who(req), 8, 6e5)) return NextResponse.json({ ok: false }, { status: 429 })
 
   const name = words(b.name, 100), business = words(b.business, 120), email = words(b.email, 160).toLowerCase()
   const digits = words(b.phone, 40).replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''), kind = words(b.kind, 80)

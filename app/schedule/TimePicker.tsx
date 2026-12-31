@@ -29,7 +29,7 @@ const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outlin
 const tile = (on: boolean) => `rounded-xl border font-body text-bone transition-colors hover:border-inferno ${ring} ${on ? 'border-inferno bg-[#1F1712]' : 'border-[#39322D] bg-[#0B0A09]'}`
 
 export default function TimePicker({ who, fallback }: { who: Person; fallback: React.ReactNode }) {
-  const [open, setOpen] = useState<string[] | null>(null), [zone, setZone] = useState(HOME), [zones, setZones] = useState<string[]>([]), [broken, setBroken] = useState(false), [day, setDay] = useState(''), [part, setPart] = useState<'am' | 'pm'>('am'), [time, setTime] = useState(''), [busy, setBusy] = useState(false), [step, setStep] = useState<1 | 2 | 3>(1), [month, setMonth] = useState('')
+  const [open, setOpen] = useState<string[] | null>(null), [pass, setPass] = useState(''), [zone, setZone] = useState(HOME), [zones, setZones] = useState<string[]>([]), [broken, setBroken] = useState(false), [day, setDay] = useState(''), [part, setPart] = useState<'am' | 'pm'>('am'), [time, setTime] = useState(''), [busy, setBusy] = useState(false), [step, setStep] = useState<1 | 2 | 3>(1), [month, setMonth] = useState('')
   const [me, setMe] = useState(who), [edit, setEdit] = useState(!who.name || !who.phone || !who.email), [sure, setSure] = useState(false), [note, setNote] = useState('')
   const first = who.name.trim().split(' ')[0].slice(0, 20)
 
@@ -37,9 +37,9 @@ export default function TimePicker({ who, fallback }: { who: Person; fallback: R
   const dayOf = (iso: string, z = zone) => ymd(iso, z), early = (iso: string, z = zone) => Number(show(iso, z, { hour: 'numeric', hourCycle: 'h23' })) < 12
 
   // Open times come as moments, so they can be put under the right day for whoever is looking.
-  const load = useCallback((z: string) => fetch('/api/times').then((r) => (r.ok ? r.json() : Promise.reject())).then((x: { days: Day[] }) => {
+  const load = useCallback((z: string, fresh = false) => fetch(`/api/times${fresh ? '?fresh=1' : ''}`).then((r) => (r.ok ? r.json() : Promise.reject())).then((x: { days: Day[]; ticket: string }) => {
     const all = x.days.flatMap((d) => d.times)
-    setOpen(all)
+    setOpen(all); setPass(x.ticket)
     if (all[0]) { setDay(''); setMonth(ymd(all[0], z).slice(0, 7)) }
   }).catch(() => setBroken(true)), [])
   useEffect(() => {
@@ -74,7 +74,7 @@ export default function TimePicker({ who, fallback }: { who: Person; fallback: R
     if (!sure) { setNote("Tick the box so we know you're coming."); return }
     setNote(''); setBusy(true)
     try {
-      const r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...me, time, sure, zone }) })
+      const r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...me, time, sure, zone, ticket: pass }) })
       const x = await r.json()
       if (x.ok) {
         // The reschedule link goes last and as it is: the thank-you page reads everything after "reschedule=".
@@ -82,8 +82,9 @@ export default function TimePicker({ who, fallback }: { who: Person; fallback: R
         window.location.assign(`/thank-you?${q}&reschedule=${x.change}`)
         return
       }
-      if (x.why === 'taken') { setTime(''); await load(zone); setStep(1); setNote('Someone just took that time. Pick another one.') }
+      if (x.why === 'taken') { setTime(''); await load(zone, true); setStep(1); setNote('Someone just took that time. Pick another one.') }
       else if (x.why === 'details') { setEdit(true); setNote('Check your name, phone and email.') }
+      else if (x.why === 'stale') { const r2 = await fetch('/api/times'); if (r2.ok) setPass((await r2.json()).ticket); setNote('This page was open a while. Wait a few seconds and press it again.') }
       else throw new Error()
     } catch { setNote("That didn't go through. Try again, or call or text us at (860) 200-3455.") }
     setBusy(false)
