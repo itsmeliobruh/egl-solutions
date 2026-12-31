@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation'
 import Script from 'next/script'
 import { CheckCircle, ChevronRight } from 'lucide-react'
 import ScaledGHLEmbed from '@/components/shared/ScaledGHLEmbed'
+import TimePicker from './TimePicker'
 import OfferDetails, { type OfferDetailsContent } from '@/components/shared/OfferDetails'
 
 // Audit details (moved out of the GHL calendar, whose title/description/details
@@ -53,7 +54,7 @@ export default function ScheduleClient() {
     return qs ? `${GHL_CALENDAR_BASE}?${qs}` : GHL_CALENDAR_BASE
   })()
 
-  return (
+  const old = (
     <main className="min-h-screen bg-[#080808]">
       <div className="max-w-3xl mx-auto px-4 pt-20 pb-8">
 
@@ -109,6 +110,12 @@ export default function ScheduleClient() {
       </div>
 
       <Script src="https://link.msgsndr.com/js/form_embed.js" strategy="afterInteractive" />
+    </main>
+  )
+  const who = { name: params.get('full_name') || params.get('name') || '', phone: params.get('phone') || params.get('phone_raw') || '', email: params.get('email') || '' }
+  return (
+    <main className="min-h-screen bg-[#080808]">
+      <div className="max-w-5xl mx-auto px-5 pt-[76px] lg:pt-28 pb-14"><TimePicker who={who} fallback={old} /></div>
     </main>
   )
 }

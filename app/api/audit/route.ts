@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   const lead = {
     full_name: name, first_name: first, last_name: rest.join(' '), email, phone: `+1${digits}`, business_name: business, business_type: kind,
     bottleneck: words(b.stuck, 200), goal: [goal && `Wants more: ${goal}`, now && `Marketing now: ${now}`].filter(Boolean).join('. '),
-    sms_consent: 'Yes', consent_date: new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), source: 'Website audit form', page: words(b.page, 80),
+    sms_consent: 'Yes', consent_date: new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), source: ['Website audit form', words(from.utm_source, 40), words(from.utm_campaign, 60)].filter(Boolean).join(' - '), page: words(b.page, 80),
     ...Object.fromEntries(KEEP.map((k) => [k, words(from[k], 160)])),
   }
   // Until the address is set on Vercel the visitor still goes on to the calendar, and booking there puts them in GoHighLevel.
