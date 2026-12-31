@@ -27,16 +27,21 @@ export async function POST(req: Request) {
   const digits = words(b.phone, 40).replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')
   if (name.length < 2 || digits.length !== 10 || !/^\S+@\S+\.\S{2,}$/.test(email) || b.sure !== true || Number.isNaN(Date.parse(start))) return no('details', 400)
 
+  // The visitor's time zone: GoHighLevel keeps it on the contact, and the thank-you page shows their own clock.
+  let zone = words(b.zone, 60)
+  try { new Intl.DateTimeFormat('en-US', { timeZone: zone }) } catch { zone = ZONE }
+  if (!zone) zone = ZONE
+
   try {
     if (!(await openTimes()).some((d) => d.times.includes(start))) return no('taken', 409)
     const [firstName, ...rest] = name.split(' ')
-    const { contact } = await ghl('/contacts/upsert', { locationId: LOCATION, firstName, lastName: rest.join(' '), name, email, phone: `+1${digits}` })
+    const { contact } = await ghl('/contacts/upsert', { locationId: LOCATION, firstName, lastName: rest.join(' '), name, email, phone: `+1${digits}`, timezone: zone })
     if (!contact?.id) throw new Error('no contact came back')
     const made = await ghl('/calendars/events/appointments', { calendarId: CALENDAR, locationId: LOCATION, contactId: contact.id, startTime: start, title: `${name}: Free Local Visibility Audit with EGL Marketing`, appointmentStatus: 'confirmed', toNotify: true })
     const id = made?.id || made?.appointment?.id
     if (!id) throw new Error('no appointment came back')
-    const when = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: ZONE, ...o }).format(new Date(start))
-    return NextResponse.json({ ok: true, date: when({ weekday: 'long', month: 'long', day: 'numeric' }), time: when({ hour: 'numeric', minute: '2-digit' }), change: `https://api.leadconnectorhq.com/widget/booking/${CALENDAR}?event_id=${id}` })
+    const when = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: zone, ...o }).format(new Date(start))
+    return NextResponse.json({ ok: true, date: when({ weekday: 'long', month: 'long', day: 'numeric' }), time: when({ hour: 'numeric', minute: '2-digit', timeZoneName: 'shortGeneric' }), change: `https://api.leadconnectorhq.com/widget/booking/${CALENDAR}?event_id=${id}` })
   } catch (e) {
     console.error('audit not booked:', e instanceof Error ? e.message : '')
     return no(/slot|available/i.test(e instanceof Error ? e.message : '') ? 'taken' : 'down', 502)
