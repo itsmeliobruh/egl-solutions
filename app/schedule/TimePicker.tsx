@@ -135,8 +135,8 @@ export default function TimePicker({ who, fallback }: { who: Person; fallback: R
         </div>
         {now && (
           <>
+            <button type="button" onClick={() => go(1)} className={`mt-4 w-full h-[46px] inline-flex items-center justify-center gap-2 rounded-xl border border-inferno font-body text-[16px] font-semibold text-bone transition-colors hover:bg-[#1F1712] ${ring}`}><ArrowLeft aria-hidden className="w-5 h-5 text-inferno" /> Back to calendar</button>
             <h2 className="font-display text-[34px] leading-[1] tracking-wide text-bone mt-4">{at(now.times[0], { weekday: 'long', month: 'short', day: 'numeric' })}</h2>
-            <p className="font-body text-[15px] text-[#A9A197] mt-2">What time works for you?</p>
             <div className="grid grid-cols-2 gap-1 mt-3 rounded-xl bg-[#0B0A09] border border-[#2A2622] p-1" role="group" aria-label="Part of the day">
               {([['am', 'Morning', Sun, am.length], ['pm', 'Afternoon', Sunset, pm.length]] as const).map(([k, name, Icon, n]) => (
                 <button key={k} type="button" disabled={!n} onClick={() => { setPart(k); setTime('') }} aria-pressed={part === k} className={`h-[44px] rounded-lg inline-flex items-center justify-center gap-2 font-body text-[15px] font-semibold disabled:opacity-40 ${ring} ${part === k ? 'bg-[#2A2622] text-bone' : 'text-[#A9A197] hover:text-bone'}`}>
@@ -162,7 +162,6 @@ export default function TimePicker({ who, fallback }: { who: Person; fallback: R
             <button type="button" disabled={!time} onClick={() => go(3)} className={`mt-auto w-full min-h-[56px] inline-flex items-center justify-center gap-2 rounded-xl bg-inferno text-void font-display text-[25px] tracking-wide transition-colors hover:bg-blaze disabled:bg-[#2A2622] disabled:text-[#A9A197] ${ring}`}>
               {time ? <>{at(time, { weekday: 'long' })} at {clock(time)} <ArrowRight aria-hidden className="w-6 h-6" /></> : 'Tap a time'}
             </button>
-            <button type="button" onClick={() => go(1)} className="mt-1 -mb-2 self-start inline-flex items-center gap-1.5 min-h-[44px] pr-3 font-body text-[15px] text-[#A9A197] hover:text-bone"><ArrowLeft aria-hidden className="w-4 h-4" /> Pick another day</button>
           </>
         )}
       </section>
@@ -172,6 +171,7 @@ export default function TimePicker({ who, fallback }: { who: Person; fallback: R
           <p className="font-display text-[25px] leading-none tracking-wide text-[#C23F00]">Free Local Visibility Audit</p>
           <span className="font-mono text-[12px] text-[#5E564D]">Last step</span>
         </div>
+        <button type="button" onClick={() => go(2)} className={`mt-4 w-full h-[46px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#C23F00] bg-white font-body text-[16px] font-semibold text-[#080808] transition-colors hover:bg-[#FFF6EF] ${ring}`}><ArrowLeft aria-hidden className="w-5 h-5 text-[#C23F00]" /> Back to times</button>
         <h2 className="font-display text-[34px] leading-[1] tracking-wide text-[#080808] mt-4">Does this look right?</h2>
         {time && (
           <div className="flex items-center gap-3 mt-4 rounded-xl bg-[#141210] p-4">
@@ -205,7 +205,6 @@ export default function TimePicker({ who, fallback }: { who: Person; fallback: R
         <div className="mt-auto pt-4">
           {note && <p role="alert" className="font-body text-[14px] text-[#B3261E] mb-2">{note}</p>}
           <button type="button" onClick={book} disabled={busy} className={`disabled:opacity-70 w-full min-h-[56px] inline-flex items-center justify-center gap-2 rounded-xl bg-inferno text-void font-display text-[26px] tracking-wide transition-colors hover:bg-blaze ${ring}`}>{busy ? 'Booking it...' : <>Book my audit <ArrowRight aria-hidden className="w-6 h-6" /></>}</button>
-          <button type="button" onClick={() => go(2)} className="mt-1 -mb-2 inline-flex items-center gap-1.5 min-h-[44px] pr-3 font-body text-[15px] text-[#5E564D] hover:text-[#080808]"><ArrowLeft aria-hidden className="w-4 h-4" /> Pick another time</button>
         </div>
       </section>
       </div>
