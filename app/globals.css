@@ -28,6 +28,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip; /* not a scroll box of its own, so the audit form can keep Next on screen */
 }
 
 *:focus-visible {
@@ -162,4 +163,9 @@ body {
     transparent 50%
   );
   pointer-events: none;
+}
+
+/* On a phone the chat bubble covers the audit form's Next button, so it hides while the form is on screen (AuditForm.tsx). */
+@media (max-width: 1023px) {
+  html[data-on-form] chat-widget { display: none !important; }
 }
