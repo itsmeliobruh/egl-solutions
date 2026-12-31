@@ -1,29 +1,71 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, CalendarCheck, Car, CircleCheck, CircleHelp, Clock, Ghost, HeartPulse, Hourglass, House, Megaphone, Phone, Plus, Scissors, Star, Trophy, UserX, Utensils, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarCheck, CalendarX, Camera, Car, CircleCheck, CircleHelp, CircleSlash, Footprints, Ghost, Hammer, Handshake, Heart, HeartPulse, Hourglass, House, Megaphone, MessageCircle, PartyPopper, Phone, PhoneMissed, PhoneOff, Plus, Repeat, Scissors, Search, ShoppingBag, Star, TrendingUp, Trophy, UserPlus, UserX, Utensils, Wrench, type LucideIcon } from 'lucide-react'
 
 // EGL's own audit form (Melio, 2026-12-30): four quick questions to tap on a dark card, then a cream page for their details.
 // It sends to /api/audit, which hands the lead to GoHighLevel, and then opens the calendar with their details filled in.
 const CARRY = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'services_interested']
 
-const OTHER = 'Something else', UNSURE = 'Not sure'
-type Tap = { key: 'kind' | 'stuck' | 'goal' | 'ads'; ask: string; about: string; picks: { name: string; Icon: LucideIcon }[] }
-const TAPS: Tap[] = [
-  { key: 'kind', ask: 'What kind of business do you run?', about: 'Tap one. It takes under a minute.', picks: [
-    { name: 'Home services', Icon: House }, { name: 'Health & wellness', Icon: HeartPulse }, { name: 'Beauty', Icon: Scissors },
-    { name: 'Food & drinks', Icon: Utensils }, { name: 'Auto', Icon: Car }, { name: OTHER, Icon: Plus } ] },
-  { key: 'stuck', ask: "What's your biggest bottleneck right now?", about: 'Pick all that fit.', picks: [
-    { name: 'Not enough leads', Icon: UserX }, { name: 'Leads go quiet', Icon: Ghost }, { name: 'Competitors beat us', Icon: Trophy },
-    { name: 'No time for marketing', Icon: Hourglass }, { name: UNSURE, Icon: CircleHelp } ] },
-  { key: 'goal', ask: 'What do you want more of?', about: "Pick the one that matters most right now.", picks: [
-    { name: 'Phone calls', Icon: Phone }, { name: 'Bookings', Icon: CalendarCheck }, { name: 'Good reviews', Icon: Star }, { name: 'People who know us', Icon: Megaphone } ] },
-  { key: 'ads', ask: 'Are you running ads right now?', about: 'On Facebook, Instagram, Google or anywhere else.', picks: [
-    { name: 'Yes, right now', Icon: CircleCheck }, { name: 'We tried before', Icon: Clock }, { name: 'Not yet', Icon: Plus } ] },
-]
-const STEPS = TAPS.length + 1
+const OTHER = 'Something else'
+type Pick = { name: string; Icon: LucideIcon }
+// many: tap as many as fit, then Next. alone: the one answer that clears the rest and moves on.
+type Tap = { key: 'kind' | 'stuck' | 'goal' | 'now'; ask: string; about: string; picks: Pick[]; many?: boolean; alone?: string }
 
-type Values = { kind: string; stuck: string[]; goal: string; ads: string; name: string; business: string; phone: string; email: string; agree: boolean; website: string }
+const KINDS: Pick[] = [
+  { name: 'Home services', Icon: House }, { name: 'Health & wellness', Icon: HeartPulse }, { name: 'Beauty', Icon: Scissors },
+  { name: 'Food & drinks', Icon: Utensils }, { name: 'Auto', Icon: Car }, { name: OTHER, Icon: Plus },
+]
+const UNSURE: Pick = { name: 'Not sure', Icon: CircleHelp }, NOTHING: Pick = { name: 'Nothing yet', Icon: CircleSlash }
+
+// What the bottleneck and "want more of" steps say for each kind of business (Melio, 2026-12-30). Anything else gets GENERAL.
+type Words = { ask: string; stuck: Pick[]; goal: Pick[] }
+const GENERAL: Words = {
+  ask: "What's your biggest bottleneck right now?",
+  stuck: [{ name: 'Not enough leads', Icon: UserX }, { name: 'Leads go quiet', Icon: Ghost }, { name: 'Competitors beat us', Icon: Trophy }, { name: 'No time for marketing', Icon: Hourglass }],
+  goal: [{ name: 'Phone calls', Icon: Phone }, { name: 'Bookings', Icon: CalendarCheck }, { name: 'Good reviews', Icon: Star }, { name: 'People who know us', Icon: Megaphone }],
+}
+const BY_KIND: Record<string, Words> = {
+  'Home services': {
+    ask: "What's your company's biggest bottleneck?",
+    stuck: [{ name: 'Not enough calls', Icon: PhoneOff }, { name: 'Quotes go quiet', Icon: Ghost }, { name: 'Missed calls on the job', Icon: PhoneMissed }, { name: 'Slow season', Icon: CalendarX }],
+    goal: [{ name: 'More jobs', Icon: Hammer }, { name: 'Bigger jobs', Icon: TrendingUp }, { name: 'Phone calls', Icon: Phone }, { name: 'Good reviews', Icon: Star }],
+  },
+  'Health & wellness': {
+    ask: "What's your practice's biggest bottleneck?",
+    stuck: [{ name: 'Not enough new patients', Icon: UserX }, { name: 'No-shows', Icon: CalendarX }, { name: 'Front desk is too busy', Icon: Hourglass }, { name: 'Not enough reviews', Icon: Star }],
+    goal: [{ name: 'New patients', Icon: UserPlus }, { name: 'Booked visits', Icon: CalendarCheck }, { name: 'Good reviews', Icon: Star }, { name: 'People who know us', Icon: Megaphone }],
+  },
+  Beauty: {
+    ask: "What's your salon's biggest bottleneck?",
+    stuck: [{ name: 'Empty spots', Icon: CalendarX }, { name: 'No-shows', Icon: UserX }, { name: "Clients don't rebook", Icon: Repeat }, { name: 'Too many DMs to answer', Icon: MessageCircle }],
+    goal: [{ name: 'Bookings', Icon: CalendarCheck }, { name: 'Regular clients', Icon: Repeat }, { name: 'Good reviews', Icon: Star }, { name: 'Followers', Icon: Heart }],
+  },
+  'Food & drinks': {
+    ask: "What's your restaurant's biggest bottleneck?",
+    stuck: [{ name: 'Slow weekdays', Icon: CalendarX }, { name: "People don't know us", Icon: Megaphone }, { name: 'Not enough regulars', Icon: Repeat }, { name: 'No time to post', Icon: Hourglass }],
+    goal: [{ name: 'Reservations', Icon: CalendarCheck }, { name: 'Walk-ins', Icon: Footprints }, { name: 'Catering and events', Icon: PartyPopper }, { name: 'Online orders', Icon: ShoppingBag }],
+  },
+  Auto: {
+    ask: "What's your shop's biggest bottleneck?",
+    stuck: [{ name: 'Not enough bookings', Icon: CalendarX }, { name: 'Quotes go quiet', Icon: Ghost }, { name: 'Only small jobs', Icon: Wrench }, { name: 'Missed calls', Icon: PhoneMissed }],
+    goal: [{ name: 'Bookings', Icon: CalendarCheck }, { name: 'Bigger jobs', Icon: TrendingUp }, { name: 'Good reviews', Icon: Star }, { name: 'Repeat customers', Icon: Repeat }],
+  },
+}
+const stepsFor = (kind: string): Tap[] => {
+  const w = BY_KIND[kind] || GENERAL
+  return [
+    { key: 'kind', ask: 'What kind of business do you run?', about: 'Tap one. It takes under a minute.', picks: KINDS },
+    { key: 'stuck', ask: w.ask, about: 'Pick all that fit.', picks: [...w.stuck, UNSURE], many: true, alone: UNSURE.name },
+    { key: 'goal', ask: 'What do you want more of?', about: 'Pick the one that matters most right now.', picks: w.goal },
+    { key: 'now', ask: 'What are you doing for marketing right now?', about: 'Pick all that fit.', many: true, alone: NOTHING.name, picks: [
+      { name: 'Facebook or Instagram ads', Icon: Megaphone }, { name: 'Google ads', Icon: Search }, { name: 'Posting on social media', Icon: Camera },
+      { name: 'Word of mouth', Icon: MessageCircle }, { name: 'Working with an agency', Icon: Handshake }, NOTHING ] },
+  ]
+}
+const LAST = 4, STEPS = LAST + 1
+
+type Values = { kind: string; stuck: string[]; goal: string; now: string[]; name: string; business: string; phone: string; email: string; agree: boolean; website: string }
 type Wrong = Partial<Record<keyof Values, string>>
 
 const phoneOf = (v: string) => {
@@ -44,7 +86,7 @@ function check(v: Values): Wrong {
 
 export default function AuditForm({ id }: { id?: string }) {
   const [step, setStep] = useState(0), [picked, setPicked] = useState(''), [wrong, setWrong] = useState<Wrong>({}), [busy, setBusy] = useState(false), [failed, setFailed] = useState(false)
-  const [v, setV] = useState<Values>({ kind: '', stuck: [], goal: '', ads: '', name: '', business: '', phone: '', email: '', agree: false, website: '' })
+  const [v, setV] = useState<Values>({ kind: '', stuck: [], goal: '', now: [], name: '', business: '', phone: '', email: '', agree: false, website: '' })
   const box = useRef<HTMLDivElement>(null), pre = id || 'audit'
 
   const set = <K extends keyof Values>(k: K, x: Values[K]) => { setV((was) => ({ ...was, [k]: x })); setWrong((was) => ({ ...was, [k]: undefined })) }
@@ -52,16 +94,17 @@ export default function AuditForm({ id }: { id?: string }) {
     setStep(to)
     if ((box.current?.getBoundingClientRect().top ?? 100) < 80) box.current?.scrollIntoView({ block: 'start' })
   }
-  const pick = (key: Tap['key'], name: string) => {
-    // The bottleneck takes as many as fit, then Next. "Not sure" stands alone and moves on.
-    if (key === 'stuck') {
-      if (name === UNSURE) { set('stuck', [UNSURE]); go(step + 1); return }
-      const was = v.stuck.filter((x) => x !== UNSURE)
-      set('stuck', was.includes(name) ? was.filter((x) => x !== name) : [...was, name])
+  const pick = (t: Tap, name: string) => {
+    if (t.key === 'stuck' || t.key === 'now') {
+      if (name === t.alone) { set(t.key, [name]); go(step + 1); return }
+      const was = v[t.key].filter((x) => x !== t.alone)
+      set(t.key, was.includes(name) ? was.filter((x) => x !== name) : [...was, name])
       return
     }
-    if (key === 'kind') setPicked(name)
-    set(key, key === 'kind' && name === OTHER ? '' : name)
+    if (t.key === 'kind') {
+      // Another kind of business has other answers, so the old ones go.
+      if (name !== picked) { setPicked(name); set('stuck', []); set('goal', ''); set('kind', name === OTHER ? '' : name) }
+    } else set(t.key, name)
     go(step + 1)
   }
 
@@ -74,7 +117,7 @@ export default function AuditForm({ id }: { id?: string }) {
     const here = new URLSearchParams(window.location.search), from: Record<string, string> = {}
     for (const k of CARRY) { const x = here.get(k); if (x) from[k] = x }
     try {
-      const r = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, stuck: v.stuck.join(', '), from, page: window.location.pathname }) })
+      const r = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, stuck: v.stuck.join(', '), now: v.now.join(', '), from, page: window.location.pathname }) })
       if (!r.ok) throw new Error()
       const q = new URLSearchParams({ full_name: v.name.trim(), email: v.email.trim(), phone: v.phone, ...from })
       window.location.assign(`/schedule?${q}`)
@@ -116,30 +159,30 @@ export default function AuditForm({ id }: { id?: string }) {
 
   return (
     <div ref={box} id={id} data-audit-form className="scroll-mt-24 w-full max-w-[460px] mx-auto grid">
-      {TAPS.map((t, at) => (
+      {stepsFor(picked).map((t, at) => (
         <div key={t.key} data-step={at} aria-hidden={at !== step} className={`${panel(at)} border border-[#2A2622] bg-[#141210]`}>
           {top(at)}
-          <h2 className="font-display text-[34px] leading-[1] tracking-wide text-bone mt-5 text-balance">{t.ask}</h2>
+          <h2 className="font-display text-[31px] sm:text-[34px] leading-[1] tracking-wide text-bone mt-5 text-balance">{t.ask}</h2>
           <p className="font-body text-[15px] text-[#A9A197] mt-2">{t.about}</p>
           <div className="flex-1 grid grid-cols-2 auto-rows-fr gap-2.5 mt-4">
             {t.picks.map(({ name, Icon }, n) => {
-              const on = t.key === 'stuck' ? v.stuck.includes(name) : (t.key === 'kind' ? picked : v[t.key]) === name
+              const on = t.key === 'kind' ? picked === name : t.key === 'goal' ? v.goal === name : v[t.key].includes(name)
               return (
                 <button
-                  key={name} type="button" onClick={() => pick(t.key, name)} aria-pressed={on}
+                  key={name} type="button" onClick={() => pick(t, name)} aria-pressed={on}
                   className={`relative flex flex-col items-start justify-center gap-3 min-h-[92px] rounded-xl border p-4 text-left font-body text-[15px] font-semibold text-bone transition-colors hover:border-inferno active:bg-[#1F1712] focus-visible:outline focus-visible:outline-2 focus-visible:outline-inferno focus-visible:outline-offset-2 ${on ? 'border-inferno bg-[#1F1712]' : 'border-[#39322D] bg-[#0B0A09]'} ${t.picks.length % 2 && n === t.picks.length - 1 ? 'col-span-2' : ''}`}
                 >
                   <Icon aria-hidden className="w-6 h-6 text-inferno" strokeWidth={2} />
                   {name}
-                  {on && t.key === 'stuck' && <CircleCheck aria-hidden className="absolute top-3 right-3 w-5 h-5 text-inferno" />}
+                  {on && t.many && <CircleCheck aria-hidden className="absolute top-3 right-3 w-5 h-5 text-inferno" />}
                 </button>
               )
             })}
           </div>
           {at > 0 && <div className="mt-2 -mb-2 h-[44px] flex items-center justify-between">
             {back(false)}
-            {t.key === 'stuck' && (
-              <button type="button" onClick={() => go(step + 1)} disabled={!v.stuck.length} className="inline-flex items-center gap-1.5 h-[44px] px-5 rounded-xl bg-inferno text-void font-display text-[22px] tracking-wide transition-colors hover:bg-blaze disabled:bg-[#2A2622] disabled:text-[#A9A197]">
+            {t.many && (
+              <button type="button" onClick={() => go(step + 1)} disabled={!v[t.key].length} className="inline-flex items-center gap-1.5 h-[44px] px-5 rounded-xl bg-inferno text-void font-display text-[22px] tracking-wide transition-colors hover:bg-blaze disabled:bg-[#2A2622] disabled:text-[#A9A197]">
                 Next <ArrowRight aria-hidden className="w-5 h-5" />
               </button>
             )}
@@ -147,9 +190,9 @@ export default function AuditForm({ id }: { id?: string }) {
         </div>
       ))}
 
-      <div data-step={TAPS.length} aria-hidden={step !== TAPS.length} className={`${panel(TAPS.length)} border border-[#F5F0E8] bg-[#F5F0E8]`}>
-        {top(TAPS.length, true)}
-        <h2 className="font-display text-[34px] leading-[1] tracking-wide text-[#080808] mt-5">Where can we reach you?</h2>
+      <div data-step={LAST} aria-hidden={step !== LAST} className={`${panel(LAST)} border border-[#F5F0E8] bg-[#F5F0E8]`}>
+        {top(LAST, true)}
+        <h2 className="font-display text-[31px] sm:text-[34px] leading-[1] tracking-wide text-[#080808] mt-5">Where can we reach you?</h2>
         <form onSubmit={send} noValidate className="flex-1 flex flex-col mt-3">
           <div className="grid grid-cols-2 gap-x-2.5 gap-y-3">
             {field('name', 'Your name', { autoComplete: 'name', placeholder: 'First and last' })}
